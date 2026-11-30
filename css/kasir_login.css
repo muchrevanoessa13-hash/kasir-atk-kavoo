@@ -1,0 +1,71 @@
+/* ===== Token desain ===== */
+:root {
+  --color-primary: #25cba8;
+  --color-link: #1fbf9f;
+  --color-bg: #f9f9f9;
+  --color-surface: #fff;
+  --color-text: #000;
+  --color-muted: #6b6b6b;
+  --color-border: #cfcfcf;
+  --color-error: #d94c4c;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px;
+  --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --radius-md: 8px;
+  --font-base: "Inter", "Segoe UI", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-base); font-size: var(--fs-sm); background: var(--color-bg); line-height: 1.4; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+a { text-decoration: none; }
+
+/* ===== Tata letak dua kolom: ilustrasi (kiri) + form (kanan) ===== */
+.login { display: grid; grid-template-columns: 773fr 516fr; min-height: 100vh; }
+
+.login__hero { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; color: #fff; padding: 0 var(--space-5) 60px; background: linear-gradient(180deg, #2db496 0%, #5fc9ae 30%, #3cb89b 62%, #0f7f68 100%); }
+/* Gambar memenuhi seluruh sisi kiri (cover = tidak gepeng, bagian lebih dipotong) */
+.login__bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* Tulisan berada di atas gambar & lapisan gelap */
+.login__tagline, .login__headline { position: relative; z-index: 1; }
+.login__tagline { font-size: var(--fs-md); margin-bottom: var(--space-3); }
+.login__headline { max-width: 620px; font-size: 40px; font-weight: 700; line-height: 1.2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); }
+
+.login__side { position: relative; display: flex; flex-direction: column; align-items: center; padding: 13px 16px 24px; }
+.login__switch { align-self: flex-end; margin-bottom: 48px; padding: 6px 13px; font-weight: 600; color: var(--color-link); border: 1px solid var(--color-link); border-radius: var(--radius-md); background: #f1fcf9; }
+/* Wadah bersama: lebar kartu = lebar area tombol, jadi tepinya selalu rata */
+.login__content { display: flex; flex-direction: column; width: 100%; max-width: 486px; }
+.login__card { width: 100%; padding: 36px 40px 74px; background: var(--color-surface); border-radius: var(--radius-md); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12); }
+.login__logo { width: 176px; height: 40px; object-fit: contain; margin: 0 auto var(--space-4); }
+.login__title { text-align: center; font-size: var(--fs-lg); font-weight: 600; margin-bottom: var(--space-5); }
+
+.field { margin-bottom: var(--space-4); }
+.field__label { display: block; font-size: var(--fs-xs); font-weight: 500; margin-bottom: var(--space-3); }
+.field__control { position: relative; }
+.field__input { width: 100%; height: 40px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.field__input::placeholder { color: #9a9a9a; }
+.field__input[aria-invalid="true"] { border-color: var(--color-error); }
+.field__eye { position: absolute; right: 10px; top: 10px; width: 20px; height: 20px; }
+.field__eye svg { width: 20px; height: 20px; fill: none; stroke: #222; stroke-width: 2; }
+.field__error { margin-top: 4px; font-size: var(--fs-xs); color: var(--color-error); }
+
+.login__forgot { display: inline-block; margin-bottom: var(--space-4); font-weight: 600; color: var(--color-link); }
+.login__submit { width: 100%; height: 47px; font-size: var(--fs-md); font-weight: 600; color: #fff; background: var(--color-primary); border-radius: var(--radius-md); }
+
+.login__lang { display: flex; align-items: center; gap: var(--space-4); margin-top: 48px; color: var(--color-muted); }
+.login__lang strong { color: var(--color-text); }
+/* Bendera + teks IDN dalam satu kelompok, jarak antar keduanya 8px */
+.login__lang-current { display: flex; align-items: center; gap: var(--space-2); }
+/* Bendera Indonesia: lingkaran 26px, merah (atas) dan putih (bawah) */
+.login__flag { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #ddd; background: linear-gradient(#e8112d 50%, #fff 50%); }
+/* Panah kecil di kanan */
+.login__caret { margin-left: var(--space-3); }
+
+/* ===== Tablet & mobile ===== */
+@media (max-width: 1024px) { .login__headline { font-size: 32px; } }
+@media (max-width: 768px) {
+  .login { grid-template-columns: 1fr; }
+  .login__hero { min-height: 300px; padding-bottom: var(--space-5); }
+  .login__headline { font-size: 24px; }
+  .login__card { padding: var(--space-5) var(--space-4) 32px; }
+}

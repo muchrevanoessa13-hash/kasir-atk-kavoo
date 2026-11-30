@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk Kasir | Kavoo</title>
+<link rel="stylesheet" href="../css/kasir_login.css">
+</head>
+<body>
+<main class="login">
+
+  <!-- Sisi kiri: ilustrasi + tagline -->
+  <section class="login__hero" aria-label="Ilustrasi toko ATK">
+    <!-- Gambar FULL BACKGROUND: otomatis memenuhi seluruh sisi kiri. Ganti src dengan gambar Anda -->
+    <img class="login__bg" src="../img/login kasir.jpg" alt="Ilustrasi kasir toko ATK dengan pensil, penggaris, dan buku catatan">
+
+  </section>
+
+  <!-- Sisi kanan: form login -->
+  <section class="login__side">
+    <!-- Tombol & kartu berada dalam SATU wadah (login__content) -> tepi kanan keduanya selalu sejajar -->
+    <div class="login__content">
+    <a class="login__switch" href="login.html">Masuk sebagai Admin</a>
+
+    <div class="login__card">
+      <img class="login__logo" src="../img/logo.png" alt="Logo Kavoo">
+      <h1 class="login__title">Masuk ke Transaksi</h1>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="field__input" id="email" type="email" placeholder="Contoh: Kavoo@gmail.com" autocomplete="email">
+          <p class="field__error" id="emailError" hidden>Email wajib diisi dengan format yang benar.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="password">Kata Sandi</label>
+          <div class="field__control">
+            <input class="field__input" id="password" type="password" placeholder="Contoh: Sandi123!" autocomplete="current-password">
+            <button class="field__eye" id="togglePassword" type="button" aria-label="Tampilkan kata sandi">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3.5"/></svg>
+            </button>
+          </div>
+          <p class="field__error" id="passwordError" hidden>Kata sandi wajib diisi.</p>
+        </div>
+        <a class="login__forgot" href="#">Lupa kata sandi?</a>
+        <button class="login__submit" type="submit">Masuk</button>
+      </form>
+    </div>
+
+    </div>
+
+    <!-- Pilihan bahasa: bendera Indonesia dibuat dengan CSS (merah di atas, putih di bawah), tanpa file gambar -->
+    <div class="login__lang">
+      <span>Pilih bahasa</span>
+      <span class="login__lang-current">
+        <span class="login__flag" role="img" aria-label="Bendera Indonesia"></span>
+        <strong>IDN</strong>
+      </span>
+      <svg class="login__caret" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M0 0h12L6 8z" fill="#222"/></svg>
+    </div>
+  </section>
+</main>
+
+<script src="../js/kasir_login.js"></script>
+</body>
+</html>

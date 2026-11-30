@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Promo | Kavoo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS: semua style (header, sidebar, dan halaman ini) ada di kelola_promo.css -->
+  <link rel="stylesheet" href="../css/kelola_promo.css">
+</head>
+<body>
+
+  <!-- Kumpulan ikon SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M1 3h4l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M11 3v18M3 11h8"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2h6v4H9zM8 11h8M8 15h8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6z"/></symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 7v6M16 10h6"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5 19c2-4 12-4 14 0"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3H4v18h5M10 12h11M17 8l4 4-4 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-5L17 3l4 4L9 19z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14l-1 14H6zM9 3h6l1 2h4v2H4V5h4z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  </svg>
+
+  <div class="layout">
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <button class="header__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu navigasi">
+        <span></span>
+      </button>
+      <a href="dashboard.html">
+        <img class="header__logo" src="../img/logo.png" alt="Logo Kavoo">
+      </a>
+      <form class="header__search" role="search" onsubmit="return false">
+        <input class="header__input" id="searchInput" type="search" placeholder="Cari produk, pengguna, laporan...." aria-label="Cari pengguna">
+        <svg class="icon header__search-icon"><use href="#i-search"/></svg>
+      </form>
+      <div class="header__actions">
+        <button class="header__bell" type="button" aria-label="Notifikasi">
+          <svg class="icon"><use href="#i-bell"/></svg>
+        </button>
+        <div class="header__user">
+          <span class="header__avatar">KA</span>
+          <div>
+            <p class="header__name">Kasir ATK</p>
+            <p class="header__role">Vano</p>
+          </div>
+        </div>
+        <button class="header__more" type="button" aria-label="Menu lainnya">
+          <i></i><i></i><i></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== SIDEBAR NAVIGASI ===== -->
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="dashboard.html"><svg class="icon"><use href="#i-dash"/></svg>Dashboard</a></li>
+        <li><a class="nav__link" href="profil.html"><svg class="icon"><use href="#i-profile"/></svg>Kelola Profil</a></li>
+        <li><a class="nav__link" href="kelola_pengguna.html"><svg class="icon"><use href="#i-userplus"/></svg>Kelola Pengguna</a></li>
+        <li><a class="nav__link" href="kelola_member.html"><svg class="icon"><use href="#i-people"/></svg>Pelanggan</a></li>
+        <li><a class="nav__link" href="produk.html"><svg class="icon"><use href="#i-box"/></svg>Produk</a></li>
+        <li><a class="nav__link nav__link--active" href="kelola_promo.html" aria-current="page"><svg class="icon"><use href="#i-tag"/></svg>Kelola Promo</a></li>
+        <li><a class="nav__link" href="transaksi.html"><svg class="icon"><use href="#i-cart"/></svg>Transaksi</a></li>
+        <li><a class="nav__link" href="laporan.html"><svg class="icon"><use href="#i-report"/></svg>Laporan</a></li>
+      </ul>
+      <a class="nav__link nav__link--exit" href="login.html"><svg class="icon"><use href="#i-exit"/></svg>Keluar</a>
+    </nav>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <main class="content">
+      <div class="page-head">
+        <h1 class="page-title">Daftar Promo</h1>
+        <button class="btn btn--primary" id="btnAdd" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg>Tambah Promo
+        </button>
+      </div>
+
+      <!-- Tabel Daftar Promo -->
+      <section class="data-card" aria-label="Tabel daftar promo">
+        <table class="data-table promo-table">
+          <thead>
+            <tr>
+              <th>Nama Promo</th>
+              <th>Minimal Belanja</th>
+              <th>Diskon</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="promoBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== MODAL DAFTAR / UBAH AKUN KASIR ===== -->
+  <div class="modal" id="modalPromo" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden>
+    <div class="form-box">
+      <h2 class="form-box__head" id="formTitle">Tambah promo</h2>
+      <form class="form-box__body" id="promoForm" novalidate>
+        <div class="form-field">
+          <label class="form-field__label" for="fName">Nama Promo</label>
+          <input class="form-field__input" id="fName" type="text" placeholder="Nama" autocomplete="off">
+          <p class="form-field__error" id="nameError" hidden>Nama promo wajib diisi.</p>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="fMin">Minimal Pembelian (Rp)</label>
+          <input class="form-field__input" id="fMin" type="number" min="0" placeholder="......">
+          <p class="form-field__error" id="minError" hidden>Minimal pembelian harus berupa angka 0 atau lebih.</p>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="fDiscount">Presentase Diskon</label>
+          <input class="form-field__input form-field__input--short" id="fDiscount" type="number" min="1" max="100" placeholder="...">
+          <p class="form-field__error" id="discountError" hidden>Diskon harus 1 sampai 100 (%).</p>
+        </div>
+        <div class="form-box__actions">
+          <button class="form-btn form-btn--save" id="btnSave" type="submit">Simpan Promo</button>
+          <button class="form-btn form-btn--cancel" id="btnCancel" type="button">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS: common.js dulu (fungsi bersama + menu hamburger), lalu kelola_promo.js -->
+  <script src="../js/common.js"></script>
+  <script src="../js/promo_data.js"></script>
+  <script src="../js/kelola_promo.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+/* KAVOO - profil.css — Informasi Akun (Kelola Profil)
+   Bagian 1-6 = style bersama (sama di semua halaman) | Bagian 7+ = khusus halaman ini */
+
+/* ===== 1. TOKEN DESAIN — warna, font, dan jarak dikumpulkan di sini ===== */
+:root {
+  /* Warna */
+  --color-accent: #e8c53a; --color-bg: #f9f9f9; --color-border: #cfcfcf; --color-danger: #d94c4c;
+  --color-muted: #6b6b6b; --color-primary: #00c096; --color-primary-dark: #12ad87; --color-sidebar: #05c79b;
+  --color-surface: #ffffff; --color-text: #000000;
+  /* Ukuran font */
+  --fs-lg: 20px; --fs-md: 16px; --fs-sm: 14px; --fs-title: 32px; --fs-xs: 12px;
+  /* Jarak */
+  --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  /* Sudut & bayangan */
+  --radius-lg: 12px; --radius-md: 8px; --radius-sm: 4px; --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.16);
+  /* Ukuran kerangka */
+  --header-h: 58px; --sidebar-w: 280px;
+  /* Jenis font */
+  --font-base: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-heading: "Outfit", "Poppins", "Segoe UI", Arial, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+
+/* ===== 2. RESET & ELEMEN DASAR ===== */
+/* Semua elemen: hapus margin bawaan browser & hitung padding di dalam ukuran */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Font, warna teks, dan latar halaman */
+body { font-family: var(--font-base); font-size: var(--fs-sm); color: var(--color-text); background: var(--color-bg); line-height: 1.4; }
+/* Gambar tidak boleh melebihi lebar wadahnya */
+img { display: block; max-width: 100%; }
+/* Form mengikuti font halaman (bukan font bawaan browser) */
+button, input, select { font: inherit; color: inherit; }
+/* Tombol: kursor tangan, tanpa border/latar bawaan */
+button { cursor: pointer; border: 0; background: none; }
+/* Tautan tanpa garis bawah, warna mengikuti teks */
+a { color: inherit; text-decoration: none; }
+/* Daftar tanpa bullet / nomor bawaan (dipakai juga oleh menu sidebar) */
+ul, ol { list-style: none; }
+/* Ikon SVG: ukuran standar 24px, garis mengikuti warna teks */
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* Elemen dengan atribut hidden benar-benar disembunyikan (dipakai modal) */
+[hidden] { display: none !important; }
+
+/* ===== 3. KERANGKA HALAMAN — Grid utama: header + sidebar + konten. ===== */
+/* Kerangka halaman: header di atas, sidebar kiri, konten kanan */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--header-h) 1fr;
+  grid-template-areas: "header header" "nav content";
+  height: 100vh;
+}
+
+/* ===== 4. HEADER ===== */
+/* Bilah atas: logo, pencarian, notifikasi, profil */
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 36px 0 22px;
+  background: var(--color-surface);
+  border-bottom: 1px solid #e6e6e6;
+}
+.header__logo { width: 114px; height: 26px; object-fit: contain; }
+/* Tombol hamburger (hanya tampil di tablet & mobile) */
+.header__toggle { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; flex: none; }
+.header__toggle span, .header__toggle span::before, .header__toggle span::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+  content: "";
+  position: relative;
+}
+.header__toggle span::before { position: absolute; top: -7px; }
+.header__toggle span::after { position: absolute; top: 7px; }
+/* Kolom pencarian di tengah header */
+.header__search { position: relative; flex: 0 1 531px; margin: 0 auto; width: 100%; }
+.header__input { width: 100%; height: 42px; padding: 0 46px 0 20px; border: 1px solid #bbb; border-radius: var(--radius-md); background: var(--color-surface); }
+.header__input::placeholder { color: #9a9a9a; }
+.header__search-icon { position: absolute; right: 14px; top: 10px; color: #777; width: 22px; height: 22px; pointer-events: none; }
+/* Kelompok kanan header: lonceng, profil, menu titik tiga */
+.header__actions { display: flex; align-items: center; gap: 32px; flex: none; }
+.header__bell { position: relative; width: 20px; height: 22px; color: #13a77f; }
+.header__bell .icon { width: 20px; height: 22px; }
+.header__bell::after { content: ""; position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; border-radius: 50%; background: #e02020; }
+.header__user { display: flex; align-items: center; gap: var(--space-2); }
+.header__avatar { width: 32px; height: 32px; border-radius: 50%; background: #e6e6e6; display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; }
+.header__name { font-weight: 600; line-height: 1.1; }
+.header__role { font-size: var(--fs-xs); color: var(--color-muted); }
+.header__more { display: flex; flex-direction: column; justify-content: space-between; width: 4px; height: 16px; margin-left: var(--space-3); }
+.header__more i { display: block; width: 3.5px; height: 3.5px; border-radius: 50%; background: #000; }
+
+/* ===== 5. SIDEBAR NAVIGASI — identik di semua halaman agar menu tidak bergeser ===== */
+/* Sidebar: daftar menu di atas, tombol Keluar menempel di bawah */
+.nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-sidebar);
+  color: #fff;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+/* Daftar menu. Jarak atas HARUS sama di semua halaman agar menu tidak bergeser */
+.nav__list { padding-top: 6px; }
+/* Satu menu. Tinggi 50px dibuat tetap supaya posisi menu stabil saat pindah halaman */
+.nav__link { display: flex; align-items: center; gap: var(--space-3); padding: 0 24px; color: #fff; font-weight: 500; height: 50px; flex: none; }
+.nav__link:hover { background: rgba(0, 0, 0, 0.06); }
+/* Menu aktif: latar lebih gelap + garis kuning di kiri (tidak mengubah ukuran) */
+.nav__link--active { background: var(--color-primary-dark); box-shadow: inset 4px 0 0 var(--color-accent); }
+/* Tombol Keluar di dasar sidebar */
+.nav__link--exit { height: 51px; padding-left: 26px; gap: var(--space-4); background: var(--color-primary-dark); }
+
+/* ===== 6. RESPONSIF (header & sidebar) — Tablet (<=1024px): sidebar jadi menu hamburger yang bisa dibuka-tutup. Mobile (<=768px): header dipadatkan. ===== */
+/* Tablet: satu kolom, sidebar tersembunyi sampai tombol hamburger ditekan */
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: var(--header-h) auto 1fr; grid-template-areas: "header" "nav" "content"; height: auto; min-height: 100vh; }
+  .header { padding: 0 var(--space-4); position: sticky; top: 0; z-index: 10; }
+  .header__toggle { display: flex; }
+  .nav { max-height: 0; }
+  .nav--open { max-height: 560px; }
+}
+/* Mobile: logo mengecil, nama pengguna disembunyikan */
+@media (max-width: 768px) {
+  .header { gap: var(--space-2); padding: 0 var(--space-3); }
+  .header__logo { width: 88px; }
+  .header__name, .header__role, .header__more { display: none; }
+  .header__actions { gap: var(--space-3); }
+}
+
+/* ===== BAGIAN KHUSUS HALAMAN INI ===== */
+/* Area konten di sebelah kanan sidebar */
+.content { grid-area: content; padding: 20px 16px 16px 18px; overflow-y: auto; min-width: 0; }
+
+/* ===== 7. STYLE HALAMAN KELOLA PROFIL ===== */
+.profile-container { max-width: 880px; margin-top: 10px; }
+/* Kartu informasi akun */
+.profile__title { font-family: var(--font-heading); font-size: var(--fs-title); font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+/* Kartu informasi akun */
+.profile-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.profile__grid { display: grid; grid-template-columns: 1fr 240px; gap: 32px; align-items: start; }
+/* Satu baris isian (label + kolom) */
+.field { margin-bottom: 18px; }
+.field__label { display: block; margin-bottom: 6px; font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: 600; color: #444; }
+.field__input {
+  width: 100%;
+  max-width: 420px;
+  height: 46px;
+  padding: 0 16px;
+  font-size: var(--fs-sm);
+  color: #555;
+  background: #fff;
+  border: 1px solid #aaa;
+  border-radius: var(--radius-md);
+}
+.field__input:not([readonly]) { color: var(--color-text); border-color: var(--color-primary); }
+.field__input[aria-invalid="true"] { border-color: var(--color-danger); }
+.field__error { margin-top: 4px; font-size: var(--fs-xs); color: var(--color-danger); }
+/* ---- Bagian Foto Profil ---- */
+.photo__label { display: block; margin-bottom: 6px; font-family: var(--font-heading); font-size: var(--fs-sm); font-weight: 600; color: #444; }
+.photo__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 150px;
+  height: 150px;
+  background: #f3f4f4;
+  border: 1px dashed #ccc;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo__icon { display: grid; place-items: center; width: 36px; height: 36px; background: #fff; border-radius: 50%; color: #777; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+.photo__icon .icon { width: 18px; height: 18px; }
+.photo__text { font-size: var(--fs-xs); color: #888; text-align: center; }
+.photo__preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.photo__box input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 2; }
+/* ---- Footer Profil (Tombol Aksi) ---- */
+.profile__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+/* Tombol 'Buka Akses Ubah Data' */
+.btn-unlock {
+  height: 40px;
+  padding: 0 16px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  background: #e3f8f2;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+.btn-unlock:hover { background: #cff3e8; }
+/* Tombol 'Simpan Perubahan' */
+.btn-save {
+  width: 190px;
+  height: 42px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: 1px solid #0aa888;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+.btn-save:hover:not(:disabled) { background: var(--color-primary-dark); }
+.btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== 8. RESPONSIF (Tablet & Mobile) ===== */
+@media (max-width: 1024px) {
+  .content { overflow: visible; }
+}
+@media (max-width: 768px) {
+  .profile__grid { grid-template-columns: 1fr; gap: 20px; }
+  .photo { order: -1; }
+  .profile__footer { flex-direction: column; align-items: stretch; }
+  .btn-save { width: 100%; }
+}

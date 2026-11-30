@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaksi | Kavoo Kasir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS: semua style (header, sidebar, dan halaman ini) ada di kasir_transaksi.css -->
+  <link rel="stylesheet" href="../css/kasir_transaksi.css">
+</head>
+<body>
+
+  <!-- Kumpulan ikon SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M1 3h4l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M11 3v18M3 11h8"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2h6v4H9zM8 11h8M8 15h8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6z"/></symbol>
+    <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 7v6M16 10h6"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5 19c2-4 12-4 14 0"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 3H4v18h5M10 12h11M17 8l4 4-4 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14l-1 14H6zM9 3h6l1 2h4v2H4V5h4z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 14h20"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM8 8h8M8 12h8"/></symbol>
+  </svg>
+
+  <div class="layout">
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <button class="header__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu navigasi">
+        <span></span>
+      </button>
+      <a href="kasir_transaksi.html">
+        <img class="header__logo" src="../img/logo.png" alt="Logo Kavoo">
+      </a>
+      <form class="header__search" role="search" onsubmit="return false">
+        <input class="header__input" id="searchInput" type="search" placeholder="Cari produk, pengguna, laporan...." aria-label="Cari produk">
+        <svg class="icon header__search-icon"><use href="#i-search"/></svg>
+      </form>
+      <div class="header__actions">
+        <button class="header__bell" type="button" aria-label="Notifikasi">
+          <svg class="icon"><use href="#i-bell"/></svg>
+        </button>
+        <div class="header__user">
+          <span class="header__avatar">KA</span>
+          <div>
+            <p class="header__name">Kasir ATK</p>
+            <p class="header__role">Rasyid</p>
+          </div>
+        </div>
+        <button class="header__more" type="button" aria-label="Menu lainnya">
+          <i></i><i></i><i></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== SIDEBAR NAVIGASI ===== -->
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+            <ul class="nav__list">
+        <li><a class="nav__link nav__link--active" href="kasir_transaksi.html" aria-current="page"><svg class="icon"><use href="#i-cart"/></svg>Transaksi</a></li>
+        <li><a class="nav__link" href="kasir_member.html"><svg class="icon"><use href="#i-userplus"/></svg>Pendaftaran Member</a></li>
+        <li><a class="nav__link" href="kasir_riwayat.html"><svg class="icon"><use href="#i-receipt"/></svg>Riwayat Pesanan</a></li>
+      </ul>
+      <a class="nav__link nav__link--exit" href="kasir_login.html"><svg class="icon"><use href="#i-exit"/></svg>Keluar</a>
+    </nav>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <main class="content content--pos">
+      <!-- Kolom Kiri: Daftar Produk Terlaris -->
+      <section class="catalog" aria-label="Produk terlaris">
+        <h1 class="page-title">Produk Terlaris</h1>
+        <p class="page-subtitle">Daftar produk paling banyak dibeli</p>
+        <div class="catalog__grid" id="productGrid">
+          <!-- Tiap produk = 1 kartu. Untuk menambah gambar: ganti src pada tag <img> (folder img/produk/).
+               Untuk produk baru: salin 1 kartu, ubah data-id, data-name, data-price, nama, harga, dan src. -->
+          <article class="product" data-id="1" data-name="Bulpoin Kokoro" data-price="3000">
+            <img class="product__img" src="../img/produk/bulpoin-kokoro.jpg" alt="Bulpoin Kokoro">
+            <h2 class="product__name">Bulpoin Kokoro</h2>
+            <p class="product__price">Rp 3.000</p>
+            <button class="product__add" type="button" data-add="1"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="2" data-name="HVS A4" data-price="55000">
+            <img class="product__img" src="../img/produk/hvs-a4.jpg" alt="HVS A4">
+            <h2 class="product__name">HVS A4</h2>
+            <p class="product__price">Rp 55.000</p>
+            <button class="product__add" type="button" data-add="2"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="3" data-name="Tinta Epson 003 Black" data-price="102000">
+            <img class="product__img" src="../img/produk/tinta-epson-003.jpg" alt="Tinta Epson 003 Black">
+            <h2 class="product__name">Tinta Epson 003 Black</h2>
+            <p class="product__price">Rp 102.000</p>
+            <button class="product__add" type="button" data-add="3"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="4" data-name="Tinta Epson 664 Black" data-price="112000">
+            <img class="product__img" src="../img/produk/tinta-epson-664.jpg" alt="Tinta Epson 664 Black">
+            <h2 class="product__name">Tinta Epson 664 Black</h2>
+            <p class="product__price">Rp 112.000</p>
+            <button class="product__add" type="button" data-add="4"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="5" data-name="Penggaris Joyko" data-price="3000">
+            <img class="product__img" src="../img/produk/penggaris-joyko.jpg" alt="Penggaris Joyko">
+            <h2 class="product__name">Penggaris Joyko</h2>
+            <p class="product__price">Rp 3.000</p>
+            <button class="product__add" type="button" data-add="5"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="6" data-name="Tipex Kertas" data-price="7000">
+            <img class="product__img" src="../img/produk/tipex-kertas.jpg" alt="Tipex Kertas">
+            <h2 class="product__name">Tipex Kertas</h2>
+            <p class="product__price">Rp 7.000</p>
+            <button class="product__add" type="button" data-add="6"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+          <article class="product" data-id="7" data-name="Penghapus Joyko" data-price="3000">
+            <img class="product__img" src="../img/produk/penghapus-joyko.jpg" alt="Penghapus Joyko">
+            <h2 class="product__name">Penghapus Joyko</h2>
+            <p class="product__price">Rp 3.000</p>
+            <button class="product__add" type="button" data-add="7"><svg class="icon"><use href="#i-plus"/></svg>Tambah</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Detail Pesanan -->
+      <aside class="order" aria-label="Detail pesanan">
+        <div class="order__head">
+          <h2 class="order__title"><svg class="icon"><use href="#i-card"/></svg>Detail Pesanan</h2>
+          <button class="order__reset" id="btnReset" type="button"><svg class="icon"><use href="#i-trash"/></svg>Reset</button>
+        </div>
+
+        <ul class="cart" id="cartList"></ul>
+
+        <section class="summary">
+          <label class="summary__label" for="memberPhone">No Hp Member</label>
+          <input class="summary__input" id="memberPhone" type="tel" value="083111677896" placeholder="Masukkan No HP Member...">
+          <p class="summary__row"><span>Subtotal</span><span id="sumSubtotal">Rp 0</span></p>
+          <p class="summary__row"><span>Poin</span><span id="sumPoints">+0</span></p>
+          <p class="summary__row"><span id="sumDiscountLabel">Diskon</span><span id="sumDiscount">Rp 0</span></p>
+          <p class="summary__row summary__row--total"><span>Total</span><span id="sumTotal">Rp 0</span></p>
+        </section>
+
+        <button class="order__pay" id="btnPay" type="button">Lanjutkan Pembayaran</button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ===== MODAL 1: PEMBAYARAN ===== -->
+  <div class="modal" id="modalPay" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden>
+    <div class="modal__box pay">
+      <h2 class="pay__title" id="payTitle">Pembayaran</h2>
+      <div class="pay__total">
+        <span>Total Pembayaran</span>
+        <strong id="payTotal">Rp 0</strong>
+      </div>
+      <span class="pay__label">Metode Pembayaran</span>
+      <div class="pay__methods">
+        <button class="pay__method" type="button" data-method="tunai" aria-pressed="true">Tunai</button>
+        <button class="pay__method" type="button" data-method="nontunai" aria-pressed="false">NonTunai</button>
+      </div>
+      <label class="pay__label" for="payPaid">Jumlah Dibayar</label>
+      <input class="pay__input" id="payPaid" type="text" inputmode="numeric">
+      <p class="pay__error" id="payError" hidden>Jumlah dibayar kurang dari total pembayaran.</p>
+      <div class="pay__actions">
+        <button class="pay__btn pay__btn--primary" id="btnProcess" type="button">Proses Pembayaran</button>
+        <button class="pay__btn pay__btn--ghost" id="btnCancel" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL 2: PEMBAYARAN BERHASIL ===== -->
+  <div class="modal" id="modalDone" role="dialog" aria-modal="true" aria-labelledby="doneTitle" hidden>
+    <div class="modal__box done">
+      <div class="done__icon">
+        <svg viewBox="0 0 50 50"><path d="M8 26l12 12L43 12"/></svg>
+      </div>
+      <h2 class="done__title" id="doneTitle">Pembayaran Berhasil!</h2>
+      <p class="done__sub">Struk belanja siap dicetak dan disimpan</p>
+      <p class="done__label">No. Transaksi</p>
+      <p class="done__id" id="doneId">#TRX-001245</p>
+      <p class="done__change" id="doneChange">Kembalian : Rp 0</p>
+      <div class="done__actions">
+        <button class="done__btn done__btn--primary" id="btnPrint" type="button">Print Struk</button>
+        <button class="done__btn" id="btnFinish" type="button">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: common.js dulu (fungsi bersama + menu hamburger), lalu kasir_transaksi.js -->
+  <script src="../js/common.js"></script>
+  <script src="../js/promo_data.js"></script>
+  <script src="../js/kasir_transaksi.js"></script>
+</body>
+</html>
