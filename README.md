@@ -51,3 +51,4 @@ Letakkan file berikut (nama dan lokasi harus sama):
 - Bagian 1-6 setiap file CSS (reset, kerangka, header, sidebar) sengaja identik agar sidebar tidak bergeser; kalau diubah, ubah di semua file CSS.
 # kasir-atk-kavoo
 # kasir-atk-kavoo
+# kasir-atk-kavoo
